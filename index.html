@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Descriptor | AI-Powered Data Analysis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/index.css">
+    <script src="https://cdn.jsdelivr.net/npm/lucide-static@0.321.0/lib/lucide.min.js"></script>
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="app-container">
+        <header class="hero-section">
+            <h1 class="logo">Data <span>Descriptor</span></h1>
+            <p class="tagline">Transform raw spreadsheets into actionable business intelligence with Llama-3 Power.</p>
+        </header>
+
+        <section id="upload-section" class="card glass">
+            <div class="drop-zone" id="drop-zone">
+                <div class="drop-zone-content">
+                    <i data-lucide="upload-cloud" class="icon-lg"></i>
+                    <h3>Drop your Excel file here</h3>
+                    <p>or click to browse from your computer</p>
+                    <p class="file-hint">Supports .xlsx and .xls formats</p>
+                    <input type="file" id="file-input" hidden accept=".xlsx, .xls">
+                </div>
+            </div>
+
+            <div id="processing-state" class="hidden">
+                <div class="loader-container">
+                    <div class="spinner"></div>
+                    <h3>AI is analyzing your data...</h3>
+                    <p>Reading chunks, detecting patterns, and generating insights.</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="result-section" class="hidden">
+            <div class="dashboard-header">
+                <h2>Analysis Report: <span id="report-filename">filename.xlsx</span></h2>
+                <button id="new-upload-btn" class="btn-secondary">Analyze Another File</button>
+            </div>
+
+            <div class="grid-layout">
+                <!-- Overview Stats -->
+                <div class="card glass stats-card">
+                    <div class="stat-item">
+                        <label>Total Rows</label>
+                        <span id="stat-rows">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <label>Total Columns</label>
+                        <span id="stat-cols">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <label>Domain</label>
+                        <span id="stat-domain">-</span>
+                    </div>
+                </div>
+
+                <!-- Explanation Area -->
+                <div class="card glass explanation-card">
+                    <h3><i data-lucide="info"></i> Data Explanation</h3>
+                    <p id="data-overview"></p>
+                    <div class="tag-list" id="key-observations"></div>
+                </div>
+
+                <!-- Column Features -->
+                <div class="card glass full-width">
+                    <h3><i data-lucide="columns"></i> Column Features & Explanations</h3>
+                    <div class="table-container">
+                        <table id="columns-table">
+                            <thead>
+                                <tr>
+                                    <th>Column Name</th>
+                                    <th>Type</th>
+                                    <th>Description</th>
+                                    <th>Nulls</th>
+                                    <th>Unique</th>
+                                    <th>Sample Values</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Insights & Analysis -->
+                <div class="card glass insight-card">
+                    <h3><i data-lucide="lightbulb"></i> Business Insights</h3>
+                    <ul id="business-insights"></ul>
+                </div>
+
+                <div class="card glass suggestion-card">
+                    <h3><i data-lucide="file-text"></i> Report Suggestions</h3>
+                    <div id="report-suggestions" class="list-container"></div>
+                </div>
+
+                <!-- Technical/Statistical -->
+                <div class="card glass stats-detail-card">
+                    <h3><i data-lucide="calculator"></i> Statistical & Anomaly Detection</h3>
+                    <div class="info-grid">
+                        <div>
+                            <h4>Recommended Tests</h4>
+                            <ul id="statistical-tests" class="small-list"></ul>
+                        </div>
+                        <div>
+                            <h4>Anomalies Detected</h4>
+                            <ul id="anomalies" class="small-list"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="card glass recommendation-card">
+                    <h3><i data-lucide="zap"></i> Recommendations</h3>
+                    <div class="rec-grid">
+                        <div>
+                            <h4>Data Handling</h4>
+                            <ul id="data-handling"></ul>
+                        </div>
+                        <div>
+                            <h4>Natural Language Questions</h4>
+                            <ul id="nl-questions"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visualization -->
+                <div class="card glass full-width viz-card">
+                    <h3><i data-lucide="pie-chart"></i> Visualization Recommendations</h3>
+                    <div id="viz-container" class="viz-grid"></div>
+                </div>
+            </div>
+
+            <div class="raw-json-section">
+                <button id="copy-json-btn" class="btn-primary">Copy Raw JSON Report</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="/assets/index.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
